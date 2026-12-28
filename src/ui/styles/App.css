@@ -23,6 +23,7 @@
   --color-brand-950: #082f49;
   --color-muted: #64748b;
   --color-border: #e2e8f0;
+
 }
 
 :root[data-theme="dark"] {

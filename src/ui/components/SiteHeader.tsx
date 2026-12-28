@@ -15,11 +15,52 @@ interface SiteHeaderProps {
     navItems?: NavItem[];
 }
 
+function ThemeAndRepoActions({
+                                 themeActionLabel,
+                                 onToggleTheme,
+                             }: {
+    themeActionLabel: string;
+    onToggleTheme: (event: React.MouseEvent<HTMLButtonElement>) => void;
+}) {
+    return (
+        <>
+            <button
+                className={header.menuButton}
+                aria-label={themeActionLabel}
+                onClick={onToggleTheme}
+                type="button"
+            >
+                    <span
+                        className={`${header.themeButton} ${header.themeDark} ${header.coverImage} ${header.absolutePosition}`}
+                        aria-hidden="true"
+                    />
+                <span
+                    className={`${header.themeButton} ${header.themeLight} ${header.coverImage} ${header.absolutePosition}`}
+                    aria-hidden="true"
+                />
+            </button>
+
+            <a
+                className={header.menuButton}
+                target="_blank"
+                href="https://github.com/nndwn/quiz"
+                rel="noreferrer"
+                aria-label="Repositori GitHub"
+            >
+                    <span
+                        className={`${header.coverImage} ${header.absolutePosition} ${header.githubLogo}`}
+                        aria-hidden="true"
+                    />
+            </a>
+        </>
+    );
+}
+
 export default function SiteHeader({
-                                       activeTheme,
-                                       onCycleTheme,
-                                       navItems = [],
-                                   }: SiteHeaderProps) {
+    activeTheme,
+    onCycleTheme,
+    navItems = [],
+}: SiteHeaderProps) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement | null>(null);
     const hamburgerRef = useRef<HTMLButtonElement | null>(null);
@@ -120,34 +161,13 @@ export default function SiteHeader({
                     className={header.inlineFlex}
                     data-menu-open={isMenuOpen ? "true" : undefined}
                 >
-                    <button
-                        className={header.menuButton}
-                        aria-label={themeActionLabel}
-                        onClick={handleToggle}
-                        type="button"
-                    >
-            <span
-                className={`${header.themeButton} ${header.themeDark} ${header.coverImage} ${header.absolutePosition}`}
-                aria-hidden="true"
-            />
-                        <span
-                            className={`${header.themeButton} ${header.themeLight} ${header.coverImage} ${header.absolutePosition}`}
-                            aria-hidden="true"
+                    <div className={`${header.inlineFlex} ${header.desktopActions}`}>
+                        <ThemeAndRepoActions
+                            themeActionLabel={themeActionLabel}
+                            onToggleTheme={handleToggle}
                         />
-                    </button>
+                    </div>
 
-                    <a
-                        className={header.menuButton}
-                        target="_blank"
-                        href="https://github.com/nndwn/quiz"
-                        rel="noreferrer"
-                        aria-label="Repositori GitHub"
-                    >
-            <span
-                className={`${header.coverImage} ${header.absolutePosition} ${header.githubLogo}`}
-                aria-hidden="true"
-            />
-                    </a>
 
                     <button
                         ref={hamburgerRef}
@@ -170,13 +190,20 @@ export default function SiteHeader({
                         aria-hidden={!isMenuOpen}
                         inert={!isMenuOpen}
                     >
-                        {navItems.map((item) => (
+                        <div className={`${header.inlineFlex} ${header.drawerTopBar}`}>
+                            <ThemeAndRepoActions
+                                themeActionLabel={themeActionLabel}
+                                onToggleTheme={handleToggle}
+                            />
+                        </div>
+                        {navItems.map((item, index) => (
                             <a
                                 key={item.href}
                                 href={item.href}
                                 target={item.external ? "_blank" : undefined}
                                 rel={item.external ? "noreferrer" : undefined}
                                 tabIndex={isMenuOpen ? 0 : -1}
+                                style={{ "--item-index": index } as React.CSSProperties}
                                 onClick={() => setIsMenuOpen(false)}
                             >
                                 {item.label}

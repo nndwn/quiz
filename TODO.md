@@ -1,0 +1,2 @@
+- [x] 🔺 siteHeader hilangkan menu repo dan theme button pindahkan ke sidabar disamping close 🛫 2026-12-28 17:23 ✅ 2026-12-28 17:47 ➕ 2026-12-28 17:23 🆔 vPiv6w
+- [ ] 🔺 siapkan sample 110 soal berbagai jenis TWK, TIU, dan TKP sebagai sample untuk di awal ➕ 2026-12-28 17:24 🆔 OWfOCK // dalam 110 soal tersebut untuk TWK, TIU, dan TKP di butuhkan berapa soal setiap masing-masing agar memenuhi grade ?
