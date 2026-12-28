@@ -1,0 +1,53 @@
+:root {
+  --font-display: "Fredoka", "Trebuchet MS", sans-serif;
+  --page-background: #f6f7f5;
+  --surface-background: #ffffff;
+  --surface-muted: #f0f1ef;
+  --text-primary: #101211;
+  --primary-color : #101211;
+  --on-primary-color : #f0f9ff;
+  --text-secondary: #58605e;
+  --line-color: #c7cbc8;
+  --focus-color: #0878ad;
+  --selection-text: #082f49;
+  --selection-background: #bae6fd;
+  color-scheme: light;
+  --color-brand-50: #f0f9ff;
+  --color-brand-100: #e0f2fe;
+  --color-brand-200: #bae6fd;
+  --color-brand-300: #7dd3fc;
+  --color-brand-400: #38bdf8;
+  --color-brand-500: #0ea5e9;
+  --color-brand-700: #0369a1;
+  --color-brand-800: #075985;
+  --color-brand-950: #082f49;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+}
+
+:root[data-theme="dark"] {
+  --primary-color: #222927; /* atau var(--surface-muted) */
+  --on-primary-color: var(--text-primary);
+  --page-background: #111514;
+  --surface-background: #191e1c;
+  --surface-muted: #222927;
+  --text-primary: #f5f7f5;
+  --text-secondary: #b8c0bc;
+  --line-color: #3b4541;
+  --focus-color: #7dd3fc;
+  --selection-text: #082f49;
+  --selection-background: #7dd3fc;
+  --color-brand-50: #102b36;
+  --color-brand-100: #143a49;
+  --color-brand-200: #24596c;
+  --color-brand-300: #39809a;
+  --color-brand-400: #5db3d3;
+  --color-brand-500: #0ea5e9;
+  --color-brand-700: #38bdf8;
+  --color-brand-800: #7dd3fc;
+  --color-brand-950: #d8f2fb;
+  --color-muted: #aab4af;
+  --color-border: #3b4541;
+  color-scheme: dark;
+}
+

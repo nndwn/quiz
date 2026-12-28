@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        try {
+          const preference = localStorage.getItem("skd-cpns-theme");
+          const useDarkTheme = preference === "dark" ||
+                  (preference !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.dataset.theme = useDarkTheme ? "dark" : "light";
+          document.documentElement.style.colorScheme = useDarkTheme ? "dark" : "light";
+        } catch {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#f3f7fb" />
+    <meta name="description" content="Simulasi ujian SKD CPNS dengan soal TWK, TIU, dan TKP." />
+    <link rel="canonical" href="https://simulasi-test-cpns.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:url" content="https://simulasi-test-cpns.vercel.app/" />
+    <meta property="og:title" content="Simulasi Ujian SKD CPNS" />
+    <meta property="og:description" content="Simulasi ujian SKD CPNS dengan soal TWK, TIU, dan TKP." />
+    <meta property="og:image" content="https://simulasi-test-cpns.vercel.app/banner.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Banner simulasi ujian SKD CPNS — nonofficial" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Simulasi Ujian SKD CPNS Non Official" />
+    <meta name="twitter:description" content="Simulasi ujian SKD CPNS dengan soal TWK, TIU, dan TKP." />
+    <meta name="twitter:image" content="https://simulasi-test-cpns.vercel.app/banner.png" />
+    <meta name="twitter:image:alt" content="Banner simulasi ujian SKD CPNS — nonofficial" />
+    <title>Simulasi Ujian SKD CPNS</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
