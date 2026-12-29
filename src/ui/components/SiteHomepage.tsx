@@ -1,6 +1,10 @@
 import home from "./SiteHomepage.module.css";
 import type {CategoryCode} from "../../types/category.ts";
 import {useEffect, useMemo, useRef, useState} from "react";
+import img1 from "../../assets/image1.jpg";
+import img2 from "../../assets/image2.jpg";
+import img3 from "../../assets/image3.jpg";
+
 
 export interface QuestionStatItem {
     category: CategoryCode;
@@ -17,6 +21,8 @@ const CATEGORY_LABELS: Record<CategoryCode, string> = {
     TKP: "Tes Karakteristik Pribadi",
 };
 
+const HERO_BACKGROUNDS = [img1, img2, img3];
+
 function getCategoryCode(code: CategoryCode): string {
     return CATEGORY_LABELS[code];
 }
@@ -32,6 +38,10 @@ export default function SiteHomepage({ stats }: SiteHomepageProps) {
         index: number;
         visible: boolean;
     }>({ index: 0, visible: true });
+    const [backgroundState, setBackgroundState] = useState<{
+        current: number;
+        previous: number | null;
+    }>({ current: 0, previous: null });
 
     const currentCountRef = useRef(stats[0]?.count ?? 0);
 
@@ -44,6 +54,24 @@ export default function SiteHomepage({ stats }: SiteHomepageProps) {
         () => stats.map(({ category }) => getCategoryCode(category)),
         [stats]
     );
+
+    useEffect(() => {
+        if (
+            HERO_BACKGROUNDS.length <= 1 ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+            return;
+        }
+
+        const timer = window.setInterval(() => {
+            setBackgroundState(({ current }) => ({
+                current: (current + 1) % HERO_BACKGROUNDS.length,
+                previous: current,
+            }));
+        }, 9000);
+
+        return () => window.clearInterval(timer);
+    }, []);
 
     useEffect(() => {
         if (!activeItem) return;
@@ -130,6 +158,32 @@ export default function SiteHomepage({ stats }: SiteHomepageProps) {
         <main className={home.layout}>
             <div className={home.container}>
                 <section className={home.startSection}>
+                    <div className={home.backgroundTrack} aria-hidden="true">
+                        {HERO_BACKGROUNDS.map((src, index) => {
+                            const isCurrent = index === backgroundState.current;
+                            const isPrevious = index === backgroundState.previous;
+                            const slideClass = isCurrent
+                                ? home.backgroundActive
+                                : isPrevious
+                                  ? home.backgroundLeaving
+                                  : home.backgroundHidden;
+
+                            return (
+                                <div
+                                    key={src}
+                                    className={`${home.backgroundSlide} ${slideClass}`}
+                                >
+                                    <img
+                                        className={`${home.backgroundImage} ${
+                                            isCurrent || isPrevious ? home.backgroundPan : ""
+                                        }`}
+                                        src={src}
+                                        alt=""
+                                    />
+                                </div>
+                            );
+                        })}
+                    </div>
                     <div className={home.countWrapper}>
                         <div className={`${home.fontSizeHeadline} ${home.headline}`}>
                             Bank Soal
@@ -144,9 +198,9 @@ export default function SiteHomepage({ stats }: SiteHomepageProps) {
                                 const isEntering =
                                     index === activeIndex && labelVisible;
                                 const animationClass = isExiting
-                                    ? home.fadeRightOut
+                                    ? home.fadeUpOut
                                     : isEntering
-                                      ? home.fadeRightIn
+                                      ? home.fadeDownIn
                                       : home.labelHidden;
 
                                 return (

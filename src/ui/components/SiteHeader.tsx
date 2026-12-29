@@ -153,7 +153,7 @@ export default function SiteHeader({
                     href="/"
                     aria-label={`${nameSite} beranda`}
                 >
-                    <span className={`${header.brandLogo} ${header.coverImage}`} />
+                    <span className={`${header.brandLogo}`} />
                     <span>{nameSite}</span>
                 </a>
 

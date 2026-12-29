@@ -2,7 +2,6 @@
     display: flex;
     flex-direction: column;
     min-height: 100svh;
-    padding-top: 5rem;
 }
 
 .container {
@@ -17,9 +16,78 @@
 }
 
 .startSection {
-
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     padding: 0 0 0 2rem;
     min-width: 0;
+    background-color: var(--text-primary);
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;     
+    user-select: none;
+}
+
+.startSection::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+    background: linear-gradient(
+        90deg,
+        rgb(0 0 0 / 0.62) 0%,
+        rgb(0 0 0 / 0.36) 58%,
+        rgb(0 0 0 / 0.18) 100%
+    );
+    pointer-events: none;
+}
+
+.backgroundTrack {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.backgroundSlide {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.backgroundActive {
+    z-index: 2;
+    opacity: 1;
+    animation: backgroundFadeIn 800ms ease both;
+}
+
+.backgroundLeaving {
+    z-index: 1;
+    opacity: 0;
+    animation: backgroundFadeOut 800ms ease both;
+}
+
+.backgroundHidden {
+    visibility: hidden;
+    opacity: 0;
+}
+
+.backgroundImage {
+    display: block;
+    width: 110%;
+    height: 100%;
+    object-fit: cover;
+    transform: translateX(-4.5%);
+}
+
+.backgroundPan {
+    animation: backgroundPan 9s linear forwards;
+}
+
+.startSection .countWrapper {
+    position: relative;
+    z-index: 2;
 }
 
 .endSection {
@@ -28,9 +96,10 @@
 }
 
 .countWrapper {
-
+    margin: 10rem 0 0 0;
     font-family: var(--font-display), sans-serif;
     font-weight: 600;
+    color: var(--on-primary-color);
     overflow: hidden;
 }
 
@@ -53,14 +122,14 @@
 .subHeadlineTrack {
     display: grid;
     width: 100%;
-    max-width: 20rem;
+    max-width: 22rem;
     min-width: 0;
 }
 
 .subHeadline {
     grid-area: 1 / 1;
     margin: 0;
-    max-width: 20rem;
+    max-width: 22rem;
     width: 100%;
     line-height: 1.15;
     will-change: transform, opacity;
@@ -69,36 +138,63 @@
 .labelHidden {
     visibility: hidden;
     opacity: 0;
-    transform: translateX(-1.5rem);
+    transform: translateY(-1.5rem);
 }
 
-.fadeRightIn {
-    animation: fadeRightIn 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.fadeDownIn {
+    animation: fadeDownIn 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.fadeRightOut {
-    animation: fadeRightOut 200ms ease forwards;
+.fadeUpOut {
+    animation: fadeUpOut 200ms ease forwards;
 }
 
-@keyframes fadeRightIn {
+@keyframes backgroundFadeIn {
     from {
         opacity: 0;
-        transform: translateX(-1.5rem);
     }
     to {
         opacity: 1;
+    }
+}
+
+@keyframes backgroundFadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes backgroundPan {
+    from {
+        transform: translateX(-4.5%);
+    }
+    to {
         transform: translateX(0);
     }
 }
 
-@keyframes fadeRightOut {
+@keyframes fadeDownIn {
+    from {
+        opacity: 0;
+        transform: translateY(-1.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUpOut {
     from {
         opacity: 1;
-        transform: translateX(0);
+        transform: translateY(0);
     }
     to {
         opacity: 0;
-        transform: translateX(1.5rem);
+        transform: translateY(-1.5rem);
     }
 }
 
@@ -126,6 +222,7 @@
     }
 
     .countWrapper {
+        margin: 0;
         position: static;
         gap: 0.125rem;
 
@@ -152,8 +249,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .fadeRightIn,
-    .fadeRightOut {
+    .backgroundActive,
+    .backgroundLeaving,
+    .backgroundPan {
+        animation: none;
+    }
+
+    .fadeDownIn,
+    .fadeUpOut {
         animation: none;
         transition: none;
         opacity: 1;
