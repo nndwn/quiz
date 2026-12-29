@@ -16,9 +16,9 @@ interface SiteHeaderProps {
 }
 
 function ThemeAndRepoActions({
-                                 themeActionLabel,
-                                 onToggleTheme,
-                             }: {
+    themeActionLabel,
+    onToggleTheme,
+}: {
     themeActionLabel: string;
     onToggleTheme: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }) {
@@ -30,10 +30,10 @@ function ThemeAndRepoActions({
                 onClick={onToggleTheme}
                 type="button"
             >
-                    <span
-                        className={`${header.themeButton} ${header.themeDark} ${header.coverImage} ${header.absolutePosition}`}
-                        aria-hidden="true"
-                    />
+                <span
+                    className={`${header.themeButton} ${header.themeDark} ${header.coverImage} ${header.absolutePosition}`}
+                    aria-hidden="true"
+                />
                 <span
                     className={`${header.themeButton} ${header.themeLight} ${header.coverImage} ${header.absolutePosition}`}
                     aria-hidden="true"
@@ -47,10 +47,10 @@ function ThemeAndRepoActions({
                 rel="noreferrer"
                 aria-label="Repositori GitHub"
             >
-                    <span
-                        className={`${header.coverImage} ${header.absolutePosition} ${header.githubLogo}`}
-                        aria-hidden="true"
-                    />
+                <span
+                    className={`${header.coverImage} ${header.absolutePosition} ${header.githubLogo}`}
+                    aria-hidden="true"
+                />
             </a>
         </>
     );

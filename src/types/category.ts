@@ -1,0 +1,1 @@
+export type CategoryCode = "TWK" | "TIU" | "TKP";
