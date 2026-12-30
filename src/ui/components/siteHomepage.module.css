@@ -1,3 +1,4 @@
+/* Layout utama */
 .layout {
     display: flex;
     flex-direction: column;
@@ -15,37 +16,50 @@
         "intro details";
 }
 
+/* Section kiri (hero + statistik) */
 .startSection {
+    grid-area: intro;
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding: 0 0 0 2rem;
     min-width: 0;
+    padding: 0 0 0 2rem;
+    font-family: var(--font-display), sans-serif;
     background-color: var(--text-primary);
     -webkit-user-select: none;
     -moz-user-select: none;
-    -ms-user-select: none;     
+    -ms-user-select: none;
     user-select: none;
 }
 
 .startSection::after {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
     content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
     background: linear-gradient(
-        90deg,
-        rgb(0 0 0 / 0.62) 0%,
-        rgb(0 0 0 / 0.36) 58%,
-        rgb(0 0 0 / 0.18) 100%
+            90deg,
+            rgb(0 0 0 / 0.62) 0%,
+            rgb(0 0 0 / 0.36) 58%,
+            rgb(0 0 0 / 0.18) 100%
     );
     pointer-events: none;
 }
 
+.startSection .wrapper {
+    position: relative;
+    z-index: 2;
+    margin: 10rem 0 0;
+    overflow: hidden;
+    font-weight: 600;
+    color: var(--on-primary-color);
+}
+
+/* Background slideshow */
 .backgroundTrack {
     position: absolute;
-    z-index: 0;
     inset: 0;
+    z-index: 0;
     overflow: hidden;
     pointer-events: none;
 }
@@ -85,24 +99,7 @@
     animation: backgroundPan 9s linear forwards;
 }
 
-.startSection .countWrapper {
-    position: relative;
-    z-index: 2;
-}
-
-.endSection {
-    grid-area: details;
-    min-width: 0;
-}
-
-.countWrapper {
-    margin: 10rem 0 0 0;
-    font-family: var(--font-display), sans-serif;
-    font-weight: 600;
-    color: var(--on-primary-color);
-    overflow: hidden;
-}
-
+/* Tipografi hero */
 .headline {
     margin: 0;
     line-height: 1.05;
@@ -128,9 +125,9 @@
 
 .subHeadline {
     grid-area: 1 / 1;
-    margin: 0;
-    max-width: 22rem;
     width: 100%;
+    max-width: 22rem;
+    margin: 0;
     line-height: 1.15;
     will-change: transform, opacity;
 }
@@ -141,6 +138,83 @@
     transform: translateY(-1.5rem);
 }
 
+/* Section kanan (ringkasan & tombol) */
+.endSection {
+    grid-area: details;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0 3rem;
+
+}
+
+.endSection .wrapper {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.endSection button {
+    width: 100%;
+    min-height: 3.25rem;
+    font-family: var(--font-display), sans-serif;
+    font-size: 1.125rem;
+}
+
+.wrapper {
+    animation: riseIn 0.54s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.wrapper p {
+    max-width: 34rem;
+    margin: 0 0 1rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.btnWrapper {
+    display: grid;
+    gap: 0.625rem;
+    max-width: 20rem;
+    margin: 0 0 1.5rem;
+}
+
+.btnSecondary {
+    composes: btnSecondary from "./common.module.css";
+    color: var(--text-primary);
+    background: var(--surface-background);
+}
+
+.btnPrimary {
+    composes: btnPrimary from "./common.module.css";
+    border-color: #090b0a;
+    color: #fff;
+    background: #090b0a;
+    box-shadow: none;
+}
+
+.footer {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.info {
+    display: flex;
+    flex-direction: row;
+}
+
+.info span {
+    -webkit-mask-image: url("../../assets/ic_info.svg");
+    mask-image: url("../../assets/ic_info.svg");
+}
+
+/* Animasi */
 .fadeDownIn {
     animation: fadeDownIn 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -150,30 +224,18 @@
 }
 
 @keyframes backgroundFadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @keyframes backgroundFadeOut {
-    from {
-        opacity: 1;
-    }
-    to {
-        opacity: 0;
-    }
+    from { opacity: 1; }
+    to { opacity: 0; }
 }
 
 @keyframes backgroundPan {
-    from {
-        transform: translateX(-4.5%);
-    }
-    to {
-        transform: translateX(0);
-    }
+    from { transform: translateX(-4.5%); }
+    to { transform: translateX(0); }
 }
 
 @keyframes fadeDownIn {
@@ -198,6 +260,18 @@
     }
 }
 
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsif mobile */
 @media (max-width: 760px) {
     .layout {
         padding-top: 4rem;
@@ -210,22 +284,37 @@
         grid-template-areas:
             "intro"
             "details";
-        border: none;
     }
 
     .startSection {
         align-self: start;
-        align-items: flex-start;
-        min-height: 0;
-        height: auto;
-        padding: 0.75rem 1.25rem;
+        min-height: 14rem;
+        padding: 1rem 1.25rem;
     }
 
-    .countWrapper {
+    .startSection .wrapper {
         margin: 0;
-        position: static;
-        gap: 0.125rem;
+    }
 
+    .endSection {
+        margin: 1.5rem 1.25rem 0;
+    }
+
+    .endSection .wrapper {
+        justify-content: flex-start;
+    }
+
+    .wrapper {
+        gap: 0.25rem;
+    }
+
+    .wrapper p {
+        max-width: none;
+    }
+
+    .btnWrapper {
+        max-width: none;
+        margin-bottom: 0;
     }
 
     .fontSizeHeadline {
@@ -238,20 +327,26 @@
         line-height: 0.92;
     }
 
+    .subHeadlineTrack,
     .subHeadline {
         max-width: 100%;
         line-height: 1.1;
     }
 
-    .subHeadlineTrack {
-        max-width: 100%;
+    .footer {
+        position: static;
+    }
+    .footer span {
+        justify-content: center;
     }
 }
 
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     .backgroundActive,
     .backgroundLeaving,
-    .backgroundPan {
+    .backgroundPan,
+    .wrapper {
         animation: none;
     }
 

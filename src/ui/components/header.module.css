@@ -93,11 +93,7 @@
     transition: all 200ms ease-in;
 }
 
-.coverImage {
-    -webkit-mask-size: cover;
-    mask-size: cover;
-    background-color: var(--text-primary);
-}
+
 
 .themeButton {
     transition: all 350ms cubic-bezier(0.51, 0.37, 0.25, 0.87);

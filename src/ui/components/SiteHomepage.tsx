@@ -1,9 +1,12 @@
-import home from "./SiteHomepage.module.css";
+/*src/ui/components/SiteHomepage.tsx*/
+import home from "./siteHomepage.module.css";
+import common from "./common.module.css"
 import type {CategoryCode} from "../../types/category.ts";
 import {useEffect, useMemo, useRef, useState} from "react";
 import img1 from "../../assets/image1.jpg";
 import img2 from "../../assets/image2.jpg";
 import img3 from "../../assets/image3.jpg";
+import {formatCopy} from "../../lib/formatCopy.ts";
 
 
 export interface QuestionStatItem {
@@ -13,25 +16,39 @@ export interface QuestionStatItem {
 
 export interface SiteHomepageProps {
     stats: readonly QuestionStatItem[];
+    nameSite : string,
+    durationMinutes: number;
+    passingGrade: number;
+    totalQuestions: number;
 }
 
-const CATEGORY_LABELS: Record<CategoryCode, string> = {
-    TWK: "Tes Wawasan Kebangsaan",
-    TIU: "Tes Intelegensia Umum",
-    TKP: "Tes Karakteristik Pribadi",
-};
+const HOMEPAGE_COPY = {
+    headline: "Bank Soal",
+    summary: "Bank soal bersumber dari e-book, buku, dan YouTube. Tiap simulasi memuat {{count}} soal dengan durasi {{minutes}} menit dan batas kelulusan (passing grade) {{passingGrade}}. Begitu ujian selesai, skor dan kunci jawaban akan ditampilkan.",
+    buttons : {
+        start : "Mulai Ujian",
+        submitQuestion : "Ajukan Soal"
+    },
+    categories: {
+        TWK: "Tes Wawasan Kebangsaan",
+        TIU: "Tes Intelegensia Umum",
+        TKP: "Tes Karakteristik Pribadi",
+    } satisfies Record<CategoryCode, string>,
+} as const;
 
 const HERO_BACKGROUNDS = [img1, img2, img3];
-
-function getCategoryCode(code: CategoryCode): string {
-    return CATEGORY_LABELS[code];
-}
 
 function easeOutCubic(t: number): number {
     return 1 - Math.pow(1 - t, 3);
 }
 
-export default function SiteHomepage({ stats }: SiteHomepageProps) {
+export default function SiteHomepage({
+    stats,
+    nameSite,
+    durationMinutes,
+    passingGrade,
+    totalQuestions
+}: SiteHomepageProps) {
     const [activeIndex, setActiveIndex] = useState(0);
     const [animatedCount, setAnimatedCount] = useState<number | null>(null);
     const [labelState, setLabelState] = useState<{
@@ -50,10 +67,15 @@ export default function SiteHomepage({ stats }: SiteHomepageProps) {
     const labelVisible =
         labelState.index === activeIndex ? labelState.visible : false;
 
-    const categoryLabels = useMemo(
-        () => stats.map(({ category }) => getCategoryCode(category)),
-        [stats]
-    );
+    const summaryText = useMemo(
+        ()=> formatCopy(HOMEPAGE_COPY.summary, {
+            count: totalQuestions,
+            minutes: durationMinutes,
+            passingGrade
+        }),
+        [totalQuestions, durationMinutes, passingGrade]
+    )
+
 
     useEffect(() => {
         if (
@@ -184,28 +206,27 @@ export default function SiteHomepage({ stats }: SiteHomepageProps) {
                             );
                         })}
                     </div>
-                    <div className={home.countWrapper}>
+                    <div className={home.wrapper}>
                         <div className={`${home.fontSizeHeadline} ${home.headline}`}>
-                            Bank Soal
+                            {HOMEPAGE_COPY.headline}
                         </div>
                         <div className={home.countHeadline} aria-live="polite">
                             {displayCount}
                         </div>
                         <div className={home.subHeadlineTrack} aria-live="polite">
-                            {categoryLabels.map((label, index) => {
-                                const isExiting =
-                                    index === labelState.index && !labelState.visible;
-                                const isEntering =
-                                    index === activeIndex && labelVisible;
+                            {stats.map((item, index) => {
+                                const label = HOMEPAGE_COPY.categories[item.category];
+                                const isExiting = index === labelState.index && !labelState.visible;
+                                const isEntering = index === activeIndex && labelVisible;
                                 const animationClass = isExiting
                                     ? home.fadeUpOut
                                     : isEntering
-                                      ? home.fadeDownIn
-                                      : home.labelHidden;
+                                        ? home.fadeDownIn
+                                        : home.labelHidden;
 
                                 return (
                                     <div
-                                        key={`${stats[index].category}-${index}`}
+                                        key={`${item.category}-${index}`}
                                         className={`${home.fontSizeHeadline} ${home.subHeadline} ${animationClass}`}
                                         aria-hidden={index !== activeIndex}
                                     >
@@ -216,7 +237,22 @@ export default function SiteHomepage({ stats }: SiteHomepageProps) {
                         </div>
                     </div>
                 </section>
-                <section className={home.endSection} />
+                <section className={home.endSection} >
+                    <div className={home.wrapper}>
+                        <p>{summaryText}</p>
+                        <div className={home.btnWrapper}>
+                            <button type="button" className={`${common.button} ${home.btnPrimary}`} >
+                                {HOMEPAGE_COPY.buttons.start}
+                            </button>
+                            <button type="button" className={`${common.button} ${home.btnSecondary}`} >
+                                {HOMEPAGE_COPY.buttons.submitQuestion}
+                            </button>
+                        </div>
+                    </div>
+                    <div className={home.footer}>
+                        <span className={common.siteFooter}>© {new Date().getFullYear()} {nameSite}</span>
+                    </div>
+                </section>
             </div>
         </main>
     );

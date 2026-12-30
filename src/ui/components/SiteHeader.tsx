@@ -1,5 +1,6 @@
 import type { ResolvedTheme } from "../../lib/theme.ts";
 import header from "./header.module.css";
+import common from "./common.module.css"
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -11,6 +12,7 @@ export interface NavItem {
 
 interface SiteHeaderProps {
     activeTheme: ResolvedTheme;
+    nameSite: string,
     onCycleTheme: () => void;
     navItems?: NavItem[];
 }
@@ -31,11 +33,11 @@ function ThemeAndRepoActions({
                 type="button"
             >
                 <span
-                    className={`${header.themeButton} ${header.themeDark} ${header.coverImage} ${header.absolutePosition}`}
+                    className={`${header.themeButton} ${header.themeDark} ${common.coverImage} ${header.absolutePosition}`}
                     aria-hidden="true"
                 />
                 <span
-                    className={`${header.themeButton} ${header.themeLight} ${header.coverImage} ${header.absolutePosition}`}
+                    className={`${header.themeButton} ${header.themeLight} ${common.coverImage} ${header.absolutePosition}`}
                     aria-hidden="true"
                 />
             </button>
@@ -48,7 +50,7 @@ function ThemeAndRepoActions({
                 aria-label="Repositori GitHub"
             >
                 <span
-                    className={`${header.coverImage} ${header.absolutePosition} ${header.githubLogo}`}
+                    className={`${common.coverImage} ${header.absolutePosition} ${header.githubLogo}`}
                     aria-hidden="true"
                 />
             </a>
@@ -58,6 +60,7 @@ function ThemeAndRepoActions({
 
 export default function SiteHeader({
     activeTheme,
+    nameSite,
     onCycleTheme,
     navItems = [],
 }: SiteHeaderProps) {
@@ -65,7 +68,7 @@ export default function SiteHeader({
     const menuRef = useRef<HTMLDivElement | null>(null);
     const hamburgerRef = useRef<HTMLButtonElement | null>(null);
 
-    const nameSite = "Cuma Simulasi Ujian CPNS";
+
     const themeActionLabel =
         activeTheme === "dark"
             ? "Tema gelap aktif. Beralih ke mode terang"
