@@ -3,6 +3,7 @@ import "./App.css";
 import { useTheme } from "./hook/useTheme.ts";
 import SiteHeader, { type NavItem } from "./ui/components/SiteHeader.tsx";
 import SiteHomepage, {type QuestionStatItem } from "./ui/components/SiteHomepage.tsx";
+import Loading from "./ui/components/Loading.tsx";
 const NAV_ITEMS: NavItem[] = [
     { label: "Beranda", href: "/" },
     { label: "Privasi", href: "/privacy" },
@@ -25,20 +26,22 @@ export default function App() {
     const nameSite = "Cuma Simulasi Ujian CPNS";
     return (
         <>
+            <Loading/>
             <SiteHeader
                 activeTheme={activeTheme}
                 nameSite={nameSite}
                 onCycleTheme={cycleTheme}
                 navItems={NAV_ITEMS}
             />
-           <SiteHomepage
+            <SiteHomepage
                 stats={initialStats}
                 nameSite={nameSite}
                 durationMinutes={EXAM_CONFIG.durationMinutes}
                 passingGrade={EXAM_CONFIG.passingGrade}
                 totalQuestions={EXAM_CONFIG.questionCount}
             />
-            <footer></footer>
+
+
         </>
     );
 }

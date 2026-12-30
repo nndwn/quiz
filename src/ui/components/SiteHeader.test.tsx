@@ -10,6 +10,8 @@ const sampleNavItems: NavItem[] = [
     { label: "Eksternal", href: "https://example.com", external: true }
 ];
 
+const nameSite = "Cuma Simulasi Ujian CPNS"
+
 describe("SiteHeader", () => {
     afterEach(() => {
         cleanup();
@@ -20,6 +22,7 @@ describe("SiteHeader", () => {
     it("merender item navigasi dinamis dan menonaktifkan tabIndex saat tertutup", () => {
         render(
             <SiteHeader
+                nameSite={nameSite}
                 activeTheme="light"
                 onCycleTheme={vi.fn()}
                 navItems={sampleNavItems}
@@ -41,6 +44,7 @@ describe("SiteHeader", () => {
         document.body.style.overflow = "auto";
         const { unmount } = render(
             <SiteHeader
+                nameSite={nameSite}
                 activeTheme="light"
                 onCycleTheme={vi.fn()}
                 navItems={sampleNavItems}
@@ -70,6 +74,7 @@ describe("SiteHeader", () => {
             <div>
                 <button type="button">Area Luar</button>
                 <SiteHeader
+                    nameSite={nameSite}
                     activeTheme="light"
                     onCycleTheme={vi.fn()}
                     navItems={sampleNavItems}
@@ -94,6 +99,7 @@ describe("SiteHeader", () => {
     it("tidak menutup menu saat klik di dalam drawer, lalu menutup saat klik link", () => {
         render(
             <SiteHeader
+                nameSite={nameSite}
                 activeTheme="light"
                 onCycleTheme={vi.fn()}
                 navItems={sampleNavItems}
@@ -117,6 +123,7 @@ describe("SiteHeader", () => {
     it("menutup menu saat Escape dan mengembalikan fokus ke tombol hamburger", () => {
         render(
             <SiteHeader
+                nameSite={nameSite}
                 activeTheme="light"
                 onCycleTheme={vi.fn()}
                 navItems={sampleNavItems}
@@ -138,7 +145,7 @@ describe("SiteHeader", () => {
     it("memanggil onCycleTheme dengan aria-label sesuai tema aktif (2-state)", () => {
         const onCycleTheme = vi.fn();
         const { rerender } = render(
-            <SiteHeader activeTheme="light" onCycleTheme={onCycleTheme} />,
+            <SiteHeader  nameSite={nameSite} activeTheme="light" onCycleTheme={onCycleTheme} />,
         );
 
         const lightBtn = screen.getByRole("button", {
@@ -147,7 +154,7 @@ describe("SiteHeader", () => {
         fireEvent.click(lightBtn);
         expect(onCycleTheme).toHaveBeenCalledTimes(1);
 
-        rerender(<SiteHeader activeTheme="dark" onCycleTheme={onCycleTheme} />);
+        rerender(<SiteHeader  nameSite={nameSite} activeTheme="dark" onCycleTheme={onCycleTheme} />);
 
         const darkBtn = screen.getByRole("button", {
             name: "Tema gelap aktif. Beralih ke mode terang",

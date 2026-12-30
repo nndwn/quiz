@@ -52,3 +52,17 @@
   color-scheme: dark;
 }
 
+.button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .625rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .75rem;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 600;
+  transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+}

@@ -1,6 +1,5 @@
 import type { ResolvedTheme } from "../../lib/theme.ts";
 import header from "./header.module.css";
-import common from "./common.module.css"
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 
@@ -33,11 +32,11 @@ function ThemeAndRepoActions({
                 type="button"
             >
                 <span
-                    className={`${header.themeButton} ${header.themeDark} ${common.coverImage} ${header.absolutePosition}`}
+                    className={`${header.themeButton} ${header.themeDark} ${header.absolutePosition}`}
                     aria-hidden="true"
                 />
                 <span
-                    className={`${header.themeButton} ${header.themeLight} ${common.coverImage} ${header.absolutePosition}`}
+                    className={`${header.themeButton} ${header.themeLight}  ${header.absolutePosition}`}
                     aria-hidden="true"
                 />
             </button>
@@ -50,7 +49,7 @@ function ThemeAndRepoActions({
                 aria-label="Repositori GitHub"
             >
                 <span
-                    className={`${common.coverImage} ${header.absolutePosition} ${header.githubLogo}`}
+                    className={`${header.absolutePosition} ${header.githubLogo}`}
                     aria-hidden="true"
                 />
             </a>

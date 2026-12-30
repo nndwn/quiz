@@ -184,17 +184,26 @@
 }
 
 .btnSecondary {
-    composes: btnSecondary from "./common.module.css";
+    border-color: var(--color-border);
     color: var(--text-primary);
     background: var(--surface-background);
 }
 
 .btnPrimary {
-    composes: btnPrimary from "./common.module.css";
     border-color: #090b0a;
     color: #fff;
     background: #090b0a;
     box-shadow: none;
+}
+
+.siteFooter {
+    display: flex;
+    min-height: 3.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--text-secondary);
+    font-size: .75rem;
 }
 
 .footer {

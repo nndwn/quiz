@@ -1,6 +1,5 @@
 /*src/ui/components/SiteHomepage.tsx*/
 import home from "./siteHomepage.module.css";
-import common from "./common.module.css"
 import type {CategoryCode} from "../../types/category.ts";
 import {useEffect, useMemo, useRef, useState} from "react";
 import img1 from "../../assets/image1.jpg";
@@ -241,16 +240,16 @@ export default function SiteHomepage({
                     <div className={home.wrapper}>
                         <p>{summaryText}</p>
                         <div className={home.btnWrapper}>
-                            <button type="button" className={`${common.button} ${home.btnPrimary}`} >
+                            <button type="button" className={`button ${home.btnPrimary}`} >
                                 {HOMEPAGE_COPY.buttons.start}
                             </button>
-                            <button type="button" className={`${common.button} ${home.btnSecondary}`} >
+                            <button type="button" className={`button ${home.btnSecondary}`} >
                                 {HOMEPAGE_COPY.buttons.submitQuestion}
                             </button>
                         </div>
                     </div>
                     <div className={home.footer}>
-                        <span className={common.siteFooter}>© {new Date().getFullYear()} {nameSite}</span>
+                        <span className={home.siteFooter}>© {new Date().getFullYear()} {nameSite}</span>
                     </div>
                 </section>
             </div>

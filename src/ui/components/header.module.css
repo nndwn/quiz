@@ -93,7 +93,11 @@
     transition: all 200ms ease-in;
 }
 
-
+.themeDark  , .themeLight ,  .githubLogo {
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    background-color: var(--text-primary);
+}
 
 .themeButton {
     transition: all 350ms cubic-bezier(0.51, 0.37, 0.25, 0.87);
@@ -201,7 +205,9 @@
    Open Menu State & Hamburger Morph
    ========================================================================== */
 
-.inlineFlex[data-menu-open="true"] .coverImage,
+.inlineFlex[data-menu-open="true"] .themeLight,
+.inlineFlex[data-menu-open="true"] .themeDark,
+.inlineFlex[data-menu-open="true"] .githubLogo,
 .inlineFlex[data-menu-open="true"] .line,
 .menuButton[aria-expanded="true"] .line:nth-child(1),
 .menuButton[aria-expanded="true"] .line:nth-child(3) {

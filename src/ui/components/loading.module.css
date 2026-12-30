@@ -1,0 +1,71 @@
+.wrapper {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 100svh;
+
+}
+
+.root {
+    display: inline-block;
+    width: 2.75rem;
+    height: auto;
+
+}
+
+.badge {
+    fill: var(--text-primary);
+}
+
+.spinner,
+.wipe {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;
+}
+
+/* Fase 1: gambar S dari atas (warna terang) */
+.spinner {
+    stroke: var(--page-background);
+    stroke-dashoffset: 100;
+    animation: skdDraw 2.2s ease-in-out infinite;
+}
+
+/* Fase 2: timpa dari atas ke bawah dengan warna gelap, lalu reset */
+.wipe {
+    stroke: var(--text-primary);
+    stroke-dashoffset: 100;
+    animation: skdWipe 2.2s ease-in-out infinite;
+}
+
+@keyframes skdDraw {
+    0% {
+        stroke-dashoffset: 100;
+    }
+    45%, 100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes skdWipe {
+    0%, 48% {
+        stroke-dashoffset: 100;
+    }
+    92%, 100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation: none;
+        stroke-dashoffset: 0;
+    }
+
+    .wipe {
+        animation: none;
+        stroke-dashoffset: 100;
+    }
+}
