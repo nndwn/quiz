@@ -53,6 +53,7 @@
     font-weight: 600;
     color: var(--on-primary-color);
     z-index: 2;
+    margin: 5rem 0;
 }
 
 /* Background slideshow */
@@ -154,6 +155,7 @@
     flex: 1;
     flex-direction: column;
     justify-content: center;
+    margin: 5rem 0;
 }
 
 .endSection button {
@@ -277,7 +279,7 @@
 /* Responsif mobile */
 @media (max-width: 760px) {
     .layout {
-        padding-top: 4rem;
+        padding-top: 3rem;
     }
 
     .container {
@@ -295,7 +297,7 @@
         justify-content: flex-end;
     }
 
-    .startSection .wrapper {
+    .startSection .wrapper ,  .endSection .wrapper{
         margin: 0;
     }
 

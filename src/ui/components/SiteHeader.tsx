@@ -1,5 +1,5 @@
 import type { ResolvedTheme } from "../../lib/theme.ts";
-import header from "./header.module.css";
+import header from "./siteHeader.module.css";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 

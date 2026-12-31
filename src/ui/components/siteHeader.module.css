@@ -1,4 +1,4 @@
-/*src/ui/components/header.module.css*/
+/*src/ui/components/siteHeader.module.css*/
 
 /* ==========================================================================
    Layout & Containers
@@ -231,6 +231,9 @@
    ========================================================================== */
 
 @media (max-width: 767px){
+    .naviContainer {
+        background-color: var(--page-background);
+    }
     .brandLink {
         color: var(--text-primary);
     }

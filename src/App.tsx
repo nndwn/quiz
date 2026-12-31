@@ -42,23 +42,26 @@ export default function App() {
 
     return (
         <>
-            <SiteHeader
-                activeTheme={activeTheme}
-                nameSite={nameSite}
-                onCycleTheme={handleChangeTheme}
-                navItems={NAV_ITEMS}
-            />
+
             {screen === "loading" ? (
                 <Loading />
             ) : (
-                <SiteHomepage
-                    stats={initialStats}
-                    nameSite={nameSite}
-                    durationMinutes={EXAM_CONFIG.durationMinutes}
-                    passingGrade={EXAM_CONFIG.passingGrade}
-                    totalQuestions={EXAM_CONFIG.questionCount}
-                    onStartExam={handleStartExam}
-                />
+                <>
+                    <SiteHeader
+                        activeTheme={activeTheme}
+                        nameSite={nameSite}
+                        onCycleTheme={handleChangeTheme}
+                        navItems={NAV_ITEMS}
+                    />
+                    <SiteHomepage
+                        stats={initialStats}
+                        nameSite={nameSite}
+                        durationMinutes={EXAM_CONFIG.durationMinutes}
+                        passingGrade={EXAM_CONFIG.passingGrade}
+                        totalQuestions={EXAM_CONFIG.questionCount}
+                        onStartExam={handleStartExam}
+                    />
+                </>
             )}
 
 
