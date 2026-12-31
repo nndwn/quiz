@@ -4,6 +4,9 @@ import { useTheme } from "./hook/useTheme.ts";
 import SiteHeader, { type NavItem } from "./ui/components/SiteHeader.tsx";
 import SiteHomepage, {type QuestionStatItem } from "./ui/components/SiteHomepage.tsx";
 import Loading from "./ui/components/Loading.tsx";
+import {runCircleTransition} from "./lib/circleTransition.ts";
+import {useState} from "react";
+import * as React from "react";
 const NAV_ITEMS: NavItem[] = [
     { label: "Beranda", href: "/" },
     { label: "Privasi", href: "/privacy" },
@@ -23,23 +26,40 @@ const EXAM_CONFIG = {
 
 export default function App() {
     const { activeTheme, cycleTheme } = useTheme();
+    const [screen, setScreen] = useState<"home" | "loading">("home");
     const nameSite = "Cuma Simulasi Ujian CPNS";
+    function handleStartExam(event: React.MouseEvent<HTMLButtonElement>) {
+        runCircleTransition(event, () => {
+            setScreen("loading");
+        });
+    }
+
+    function handleChangeTheme(event : React.MouseEvent<HTMLButtonElement>) {
+        runCircleTransition(event, () => {
+            cycleTheme()
+        })
+    }
+
     return (
         <>
-            <Loading/>
             <SiteHeader
                 activeTheme={activeTheme}
                 nameSite={nameSite}
-                onCycleTheme={cycleTheme}
+                onCycleTheme={handleChangeTheme}
                 navItems={NAV_ITEMS}
             />
-            <SiteHomepage
-                stats={initialStats}
-                nameSite={nameSite}
-                durationMinutes={EXAM_CONFIG.durationMinutes}
-                passingGrade={EXAM_CONFIG.passingGrade}
-                totalQuestions={EXAM_CONFIG.questionCount}
-            />
+            {screen === "loading" ? (
+                <Loading />
+            ) : (
+                <SiteHomepage
+                    stats={initialStats}
+                    nameSite={nameSite}
+                    durationMinutes={EXAM_CONFIG.durationMinutes}
+                    passingGrade={EXAM_CONFIG.passingGrade}
+                    totalQuestions={EXAM_CONFIG.questionCount}
+                    onStartExam={handleStartExam}
+                />
+            )}
 
 
         </>

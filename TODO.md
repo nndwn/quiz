@@ -7,4 +7,4 @@
 - [ ] ⏫ setiap user menekan mulai proses kalkulasi di mulai pertama tersedia 110 array kosong nanti nya diisi secara random berdasarkan klasifikasi yang di bank disi berdasarkan target komposisi yang sudah di tentukan lalu di simpan ke storage browser user #development ➕ 2026-12-31 02:03 🆔 1kkXyz
 - [x] ⏫ buat halaman loading #development 🛫 2026-12-31 02:11 ✅ 2026-12-31 06:53 ➕ 2026-12-31 02:03 🆔 uUPSlP
 - [ ] ⏫ buat halaman 404 untuk vercel #development ➕ 2026-12-31 02:04 🆔 d8G7Z3
-- [/] ⏫ 🆔 YoH8o4 harus ketika tombol di tekan mulai muncul circle lalu masuk ke halaman loading #development 🛫 2026-12-31 06:53 ➕ 2026-12-31 03:48 🆔 dLkxmi
+- [x] ⏫ 🆔 YoH8o4 harus ketika tombol di tekan mulai muncul circle lalu masuk ke halaman loading #development 🛫 2026-12-31 06:53 ✅ 2026-12-31 08:24 ➕ 2026-12-31 03:48 🆔 dLkxmi

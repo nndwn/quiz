@@ -12,7 +12,7 @@ export interface NavItem {
 interface SiteHeaderProps {
     activeTheme: ResolvedTheme;
     nameSite: string,
-    onCycleTheme: () => void;
+    onCycleTheme: (event:  React.MouseEvent<HTMLButtonElement>) => void;
     navItems?: NavItem[];
 }
 
@@ -108,45 +108,6 @@ export default function SiteHeader({
         };
     }, [isMenuOpen]);
 
-    function handleToggle(event: React.MouseEvent<HTMLButtonElement>) {
-        const prefersReducedMotion =
-            typeof window !== "undefined" &&
-            typeof window.matchMedia === "function" &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        if (prefersReducedMotion || !("startViewTransition" in document)) {
-            onCycleTheme();
-            return;
-        }
-
-        const x = event.clientX;
-        const y = event.clientY;
-        const endRadius = Math.hypot(
-            Math.max(x, window.innerWidth - x),
-            Math.max(y, window.innerHeight - y),
-        );
-
-        const transition = document.startViewTransition(() => {
-            onCycleTheme();
-        });
-
-        transition.ready.then(() => {
-            document.documentElement.animate(
-                {
-                    clipPath: [
-                        `circle(0px at ${x}px ${y}px)`,
-                        `circle(${endRadius}px at ${x}px ${y}px)`,
-                    ],
-                },
-                {
-                    duration: 400,
-                    easing: "ease-in-out",
-                    pseudoElement: "::view-transition-new(root)",
-                },
-            );
-        });
-    }
-
     return (
         <header className={header.naviContainer}>
             <nav className={header.naviWrapper}>
@@ -166,7 +127,7 @@ export default function SiteHeader({
                     <div className={`${header.inlineFlex} ${header.desktopActions}`}>
                         <ThemeAndRepoActions
                             themeActionLabel={themeActionLabel}
-                            onToggleTheme={handleToggle}
+                            onToggleTheme={onCycleTheme}
                         />
                     </div>
 
@@ -195,7 +156,7 @@ export default function SiteHeader({
                         <div className={`${header.inlineFlex} ${header.drawerTopBar}`}>
                             <ThemeAndRepoActions
                                 themeActionLabel={themeActionLabel}
-                                onToggleTheme={handleToggle}
+                                onToggleTheme={onCycleTheme}
                             />
                         </div>
                         {navItems.map((item, index) => (

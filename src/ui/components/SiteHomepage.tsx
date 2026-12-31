@@ -6,6 +6,8 @@ import img1 from "../../assets/image1.jpg";
 import img2 from "../../assets/image2.jpg";
 import img3 from "../../assets/image3.jpg";
 import {formatCopy} from "../../lib/formatCopy.ts";
+import * as React from "react";
+
 
 
 export interface QuestionStatItem {
@@ -19,6 +21,8 @@ export interface SiteHomepageProps {
     durationMinutes: number;
     passingGrade: number;
     totalQuestions: number;
+    onStartExam: (event:  React.MouseEvent<HTMLButtonElement>) => void;
+    onSubmitQuestion?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
 const HOMEPAGE_COPY = {
@@ -46,7 +50,9 @@ export default function SiteHomepage({
     nameSite,
     durationMinutes,
     passingGrade,
-    totalQuestions
+    totalQuestions,
+    onStartExam,
+    onSubmitQuestion,
 }: SiteHomepageProps) {
     const [activeIndex, setActiveIndex] = useState(0);
     const [animatedCount, setAnimatedCount] = useState<number | null>(null);
@@ -179,32 +185,6 @@ export default function SiteHomepage({
         <main className={home.layout}>
             <div className={home.container}>
                 <section className={home.startSection}>
-                    <div className={home.backgroundTrack} aria-hidden="true">
-                        {HERO_BACKGROUNDS.map((src, index) => {
-                            const isCurrent = index === backgroundState.current;
-                            const isPrevious = index === backgroundState.previous;
-                            const slideClass = isCurrent
-                                ? home.backgroundActive
-                                : isPrevious
-                                  ? home.backgroundLeaving
-                                  : home.backgroundHidden;
-
-                            return (
-                                <div
-                                    key={src}
-                                    className={`${home.backgroundSlide} ${slideClass}`}
-                                >
-                                    <img
-                                        className={`${home.backgroundImage} ${
-                                            isCurrent || isPrevious ? home.backgroundPan : ""
-                                        }`}
-                                        src={src}
-                                        alt=""
-                                    />
-                                </div>
-                            );
-                        })}
-                    </div>
                     <div className={home.wrapper}>
                         <div className={`${home.fontSizeHeadline} ${home.headline}`}>
                             {HOMEPAGE_COPY.headline}
@@ -235,15 +215,49 @@ export default function SiteHomepage({
                             })}
                         </div>
                     </div>
+                    <div className={home.backgroundTrack} aria-hidden="true">
+                        {HERO_BACKGROUNDS.map((src, index) => {
+                            const isCurrent = index === backgroundState.current;
+                            const isPrevious = index === backgroundState.previous;
+                            const slideClass = isCurrent
+                                ? home.backgroundActive
+                                : isPrevious
+                                    ? home.backgroundLeaving
+                                    : home.backgroundHidden;
+
+                            return (
+                                <div
+                                    key={src}
+                                    className={`${home.backgroundSlide} ${slideClass}`}
+                                >
+                                    <img
+                                        className={`${home.backgroundImage} ${
+                                            isCurrent || isPrevious ? home.backgroundPan : ""
+                                        }`}
+                                        src={src}
+                                        alt=""
+                                    />
+                                </div>
+                            );
+                        })}
+                    </div>
                 </section>
                 <section className={home.endSection} >
                     <div className={home.wrapper}>
                         <p>{summaryText}</p>
                         <div className={home.btnWrapper}>
-                            <button type="button" className={`button ${home.btnPrimary}`} >
+                            <button
+                                type="button"
+                                className={`button ${home.btnPrimary}`}
+                                onClick={onStartExam}
+                            >
                                 {HOMEPAGE_COPY.buttons.start}
                             </button>
-                            <button type="button" className={`button ${home.btnSecondary}`} >
+                            <button
+                                type="button"
+                                className={`button ${home.btnSecondary}`}
+                                onClick={onSubmitQuestion}
+                            >
                                 {HOMEPAGE_COPY.buttons.submitQuestion}
                             </button>
                         </div>

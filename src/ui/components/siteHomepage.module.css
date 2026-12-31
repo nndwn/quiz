@@ -30,6 +30,9 @@
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .startSection::after {
@@ -47,12 +50,9 @@
 }
 
 .startSection .wrapper {
-    position: relative;
-    z-index: 2;
-    margin: 10rem 0 0;
-    overflow: hidden;
     font-weight: 600;
     color: var(--on-primary-color);
+    z-index: 2;
 }
 
 /* Background slideshow */
@@ -60,7 +60,6 @@
     position: absolute;
     inset: 0;
     z-index: 0;
-    overflow: hidden;
     pointer-events: none;
 }
 
@@ -146,6 +145,7 @@
     flex-direction: column;
     min-width: 0;
     margin: 0 3rem;
+    overflow: hidden;
 
 }
 
@@ -190,9 +190,9 @@
 }
 
 .btnPrimary {
-    border-color: #090b0a;
-    color: #fff;
-    background: #090b0a;
+    border-color: var(--text-primary);
+    color: var(--page-background);
+    background: var(--text-primary);
     box-shadow: none;
 }
 
@@ -200,18 +200,12 @@
     display: flex;
     min-height: 3.75rem;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 1rem;
     color: var(--text-secondary);
     font-size: .75rem;
 }
 
-.footer {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    overflow: hidden;
-}
 
 .info {
     display: flex;
@@ -296,9 +290,9 @@
     }
 
     .startSection {
-        align-self: start;
         min-height: 14rem;
         padding: 1rem 1.25rem;
+        justify-content: flex-end;
     }
 
     .startSection .wrapper {
@@ -342,10 +336,7 @@
         line-height: 1.1;
     }
 
-    .footer {
-        position: static;
-    }
-    .footer span {
+    .siteFooter{
         justify-content: center;
     }
 }
