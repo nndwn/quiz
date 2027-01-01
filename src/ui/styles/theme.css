@@ -23,8 +23,8 @@
   --color-brand-800: #075985;
   --color-brand-950: #082f49;
   --color-muted: #64748b;
-  --color-border: #e2e8f0;
-
+  --color-border: #c8cdd5;
+  --round-shape : 999px;
 }
 
 :root[data-theme="dark"] {
@@ -71,12 +71,18 @@
 .btnSecondary {
   border-color: var(--color-border);
   color: var(--text-primary);
-  background: var(--surface-background);
+  background-color: var(--surface-background);
 }
 
 .btnPrimary {
   border-color: var(--text-primary);
   color: var(--page-background);
-  background: var(--text-primary);
+  background-color: var(--text-primary);
   box-shadow: none;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
 }

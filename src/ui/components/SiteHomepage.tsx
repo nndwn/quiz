@@ -166,7 +166,7 @@ export default function SiteHomepage({
     }, [activeIndex, activeItem, stats.length]);
 
     return (
-        <main className={home.layout}>
+
             <div className={home.container}>
                 <section className={home.startSection}>
                     <div className={home.wrapper}>
@@ -259,6 +259,6 @@ export default function SiteHomepage({
                     </div>
                 </section>
             </div>
-        </main>
+
     );
 }

@@ -20,19 +20,20 @@
 .spinner,
 .wipe {
     fill: none;
-    stroke-width: 6;
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-dasharray: 100;
 }
 
 .spinner {
+    stroke-width: 6;
     stroke: var(--page-background);
     stroke-dashoffset: 100;
     animation: skdDraw 2.2s ease-in-out infinite;
 }
 
 .wipe {
+    stroke-width: 7;
     stroke: var(--text-primary);
     stroke-dashoffset: 100;
     animation: skdWipe 2.2s ease-in-out infinite;

@@ -12,4 +12,8 @@ export const Site = {
         { label: "Beranda", href: "/" },
         { label: "Privasi", href: "/privacy" },
     ] as NavItem[],
+    theme : {
+        light : "Mode Terang",
+        dark : "Mode Gelap",
+    }
 } as const

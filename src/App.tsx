@@ -1,16 +1,18 @@
-/*src/App.tsx*/
+/* src/App.tsx */
 import "./ui/styles/theme.css";
 import { useTheme } from "./hook/useTheme.ts";
 import SiteHeader from "./ui/components/SiteHeader.tsx";
-import SiteHomepage, {type QuestionStatItem } from "./ui/components/SiteHomepage.tsx";
+import SiteHomepage, { type QuestionStatItem } from "./ui/components/SiteHomepage.tsx";
 import Loading from "./ui/components/Loading.tsx";
-import {runCircleTransition} from "./lib/circleTransition.ts";
-import {useEffect, useState} from "react";
+import { runCircleTransition } from "./lib/circleTransition.ts";
+import { useState } from "react";
 import * as React from "react";
 import SiteError from "./ui/components/SiteError.tsx";
-import type {ErrorCode} from "./copy/error.ts";
+import type { ErrorCode } from "./copy/error.ts";
+import SiteExam from "./ui/components/SiteExam.tsx";
+import {Site} from "./copy/site.ts";
 
-type ScreenState = "home" | "loading" | "error";
+type ScreenState = "home" | "loading" | "exam" | "error";
 
 const initialStats: QuestionStatItem[] = [
     { category: "TWK", count: 300 },
@@ -24,17 +26,19 @@ const EXAM_CONFIG = {
     passingGrade: 311,
 } as const;
 
-const SIMULATED_ERROR_DELAY_MS = 1800;
 
 export default function App() {
     const { activeTheme, cycleTheme } = useTheme();
-    const [screen, setScreen] = useState<ScreenState>("home");
+    const [screen, setScreen] = useState<ScreenState>("exam");
     const [errorCode, setErrorCode] = useState<ErrorCode>("manifest_corrupt");
+    const themeActionLabel =
+        activeTheme === "dark"
+            ? Site.theme.dark
+            : Site.theme.light;
 
     function handleStartExam(event: React.MouseEvent<HTMLButtonElement>) {
-        setErrorCode("manifest_corrupt");
         runCircleTransition(event, () => {
-            setScreen("loading");
+            setScreen("exam");
         });
     }
 
@@ -44,24 +48,25 @@ export default function App() {
         });
     }
 
-    useEffect(() => {
-        if (screen !== "loading") return;
-
-        const timerId = window.setTimeout(() => {
-            setScreen("error");
-        }, SIMULATED_ERROR_DELAY_MS);
-
-        return () => window.clearTimeout(timerId);
-    }, [screen]);
-
     return (
-        <div className="appShell" data-screen={screen}>
-            <SiteHeader
-                activeTheme={activeTheme}
-                onCycleTheme={handleChangeTheme}
-            />
+        <main className="layout appShell" data-screen={screen}>
+            {screen !== "exam" && (
+                <SiteHeader
+                    labelTheme={themeActionLabel}
+                    onCycleTheme={handleChangeTheme}
+                />
+            )}
 
             {screen === "loading" && <Loading />}
+
+            {screen === "exam" && (
+                <SiteExam
+                    labelTheme={themeActionLabel}
+                    defaultSidebarOpen={true}
+                    onExitExam={() => setScreen("home")}
+                    onCycleTheme={handleChangeTheme}
+                />
+            )}
 
             {screen === "error" && (
                 <SiteError
@@ -80,6 +85,6 @@ export default function App() {
                     onStartExam={handleStartExam}
                 />
             )}
-        </div>
+        </main>
     );
 }

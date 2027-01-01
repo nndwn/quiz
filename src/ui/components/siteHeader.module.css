@@ -84,7 +84,7 @@
     height: var(--logo-size);
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--round-shape);
     background: transparent;
     overflow: hidden;
     transition: all 200ms ease-in;
@@ -236,7 +236,7 @@
    Theme Overrides & Motion Preferences
    ========================================================================== */
 
-@media (max-width: 767px){
+@media (max-width: 820px){
     .naviContainer {
         background-color: var(--page-background);
     }
@@ -281,9 +281,12 @@
             opacity 180ms ease,
             visibility 0s linear 240ms;
 }
-:global(.appShell[data-screen="loading"]) .brandLogo{
+:global(.appShell[data-screen="loading"]) .brandLogo ,
+:global(.appShell[data-screen="error"]) .brandLogo
+{
     background-color: var(--text-primary);
 }
+:global(.appShell[data-screen="error"]) .brandLink,
 :global(.appShell[data-screen="loading"]) .brandLink {
     color: var(--text-primary);
 }

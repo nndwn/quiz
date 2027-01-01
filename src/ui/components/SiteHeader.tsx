@@ -1,4 +1,3 @@
-import type { ResolvedTheme } from "../../lib/theme.ts";
 import header from "./siteHeader.module.css";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
@@ -7,8 +6,8 @@ import {Site, type NavItem} from "../../copy/site.ts";
 
 
 interface SiteHeaderProps {
-    activeTheme: ResolvedTheme;
-    nameSite?: string,
+    labelTheme: string;
+    nameSite?: string;
     onCycleTheme: (event:  React.MouseEvent<HTMLButtonElement>) => void;
     navItems?: NavItem[];
 }
@@ -55,7 +54,7 @@ function ThemeAndRepoActions({
 }
 
 export default function SiteHeader({
-    activeTheme,
+    labelTheme,
     nameSite = Site.name,
     onCycleTheme,
     navItems = Site.nav,
@@ -64,10 +63,7 @@ export default function SiteHeader({
     const menuRef = useRef<HTMLDivElement | null>(null);
     const hamburgerRef = useRef<HTMLButtonElement | null>(null);
 
-    const themeActionLabel =
-        activeTheme === "dark"
-            ? "Tema gelap aktif. Beralih ke mode terang"
-            : "Tema terang aktif. Beralih ke mode gelap";
+
 
     useEffect(() => {
         if (!isMenuOpen) return;
@@ -122,7 +118,7 @@ export default function SiteHeader({
                 >
                     <div className={`${header.inlineFlex} ${header.desktopActions}`}>
                         <ThemeAndRepoActions
-                            themeActionLabel={themeActionLabel}
+                            themeActionLabel={labelTheme}
                             onToggleTheme={onCycleTheme}
                         />
                     </div>
@@ -151,7 +147,7 @@ export default function SiteHeader({
                     >
                         <div className={`${header.inlineFlex} ${header.drawerTopBar}`}>
                             <ThemeAndRepoActions
-                                themeActionLabel={themeActionLabel}
+                                themeActionLabel={labelTheme}
                                 onToggleTheme={onCycleTheme}
                             />
                         </div>
