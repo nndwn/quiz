@@ -3,15 +3,12 @@ import header from "./siteHeader.module.css";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 
-export interface NavItem {
-    label: string;
-    href: string;
-    external?: boolean;
-}
+import {Site, type NavItem} from "../../copy/site.ts";
+
 
 interface SiteHeaderProps {
     activeTheme: ResolvedTheme;
-    nameSite: string,
+    nameSite?: string,
     onCycleTheme: (event:  React.MouseEvent<HTMLButtonElement>) => void;
     navItems?: NavItem[];
 }
@@ -59,14 +56,13 @@ function ThemeAndRepoActions({
 
 export default function SiteHeader({
     activeTheme,
-    nameSite,
+    nameSite = Site.name,
     onCycleTheme,
-    navItems = [],
+    navItems = Site.nav,
 }: SiteHeaderProps) {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement | null>(null);
     const hamburgerRef = useRef<HTMLButtonElement | null>(null);
-
 
     const themeActionLabel =
         activeTheme === "dark"

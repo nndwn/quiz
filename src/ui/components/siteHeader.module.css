@@ -10,7 +10,13 @@
     left: 0;
     right: 0;
     z-index: 10;
-    transition: all 100ms linear;
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    transition:
+            transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1),
+            opacity 180ms ease,
+            visibility 0s linear 0s;
 }
 
 .naviWrapper {
@@ -265,11 +271,29 @@
     transform: rotate(-90deg);
 }
 
+:global(.appShell[data-screen="loading"]) .naviContainer {
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+            transform 240ms cubic-bezier(0.2, 0.75, 0.25, 1),
+            opacity 180ms ease,
+            visibility 0s linear 240ms;
+}
+:global(.appShell[data-screen="loading"]) .brandLogo{
+    background-color: var(--text-primary);
+}
+:global(.appShell[data-screen="loading"]) .brandLink {
+    color: var(--text-primary);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .menuButton,
     .themeButton,
     .sidebarMenu,
     .sidebarMenu a,
+    .naviContainer,
     .brandLogo {
         transition: none;
         transition-delay: 0s;

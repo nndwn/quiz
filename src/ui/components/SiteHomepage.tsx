@@ -2,11 +2,10 @@
 import home from "./siteHomepage.module.css";
 import type {CategoryCode} from "../../types/category.ts";
 import {useEffect, useMemo, useRef, useState} from "react";
-import img1 from "../../assets/image1.jpg";
-import img2 from "../../assets/image2.jpg";
-import img3 from "../../assets/image3.jpg";
-import {formatCopy} from "../../lib/formatCopy.ts";
+import {formatCopy} from "../../copy/formatCopy.ts";
 import * as React from "react";
+import {HOMEPAGE_COPY, HERO_BACKGROUNDS} from "../../copy/home.ts"
+import {Site} from "../../copy/site.ts";
 
 
 
@@ -17,7 +16,7 @@ export interface QuestionStatItem {
 
 export interface SiteHomepageProps {
     stats: readonly QuestionStatItem[];
-    nameSite : string,
+    nameSite? : string,
     durationMinutes: number;
     passingGrade: number;
     totalQuestions: number;
@@ -25,21 +24,6 @@ export interface SiteHomepageProps {
     onSubmitQuestion?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 }
 
-const HOMEPAGE_COPY = {
-    headline: "Bank Soal",
-    summary: "Bank soal bersumber dari e-book, buku, dan YouTube. Tiap simulasi memuat {{count}} soal dengan durasi {{minutes}} menit dan batas kelulusan (passing grade) {{passingGrade}}. Begitu ujian selesai, skor dan kunci jawaban akan ditampilkan.",
-    buttons : {
-        start : "Mulai Ujian",
-        submitQuestion : "Ajukan Soal"
-    },
-    categories: {
-        TWK: "Tes Wawasan Kebangsaan",
-        TIU: "Tes Intelegensia Umum",
-        TKP: "Tes Karakteristik Pribadi",
-    } satisfies Record<CategoryCode, string>,
-} as const;
-
-const HERO_BACKGROUNDS = [img1, img2, img3];
 
 function easeOutCubic(t: number): number {
     return 1 - Math.pow(1 - t, 3);
@@ -47,7 +31,7 @@ function easeOutCubic(t: number): number {
 
 export default function SiteHomepage({
     stats,
-    nameSite,
+    nameSite = Site.name,
     durationMinutes,
     passingGrade,
     totalQuestions,
@@ -244,18 +228,26 @@ export default function SiteHomepage({
                 </section>
                 <section className={home.endSection} >
                     <div className={home.wrapper}>
-                        <p>{summaryText}</p>
+                        <span className={home.eyebrow}>Simulasi CPNS</span>
+                        <p className={home.summary}>{summaryText}</p>
+
+                        <ul className={home.metaList} aria-label="Ringkasan aturan ujian">
+                            <li className={home.metaItem}>{totalQuestions} Soal</li>
+                            <li className={home.metaItem}>{durationMinutes} Menit</li>
+                            <li className={home.metaItem}>PG {passingGrade}</li>
+                        </ul>
+
                         <div className={home.btnWrapper}>
                             <button
                                 type="button"
-                                className={`button ${home.btnPrimary}`}
+                                className={`btnPrimary`}
                                 onClick={onStartExam}
                             >
                                 {HOMEPAGE_COPY.buttons.start}
                             </button>
                             <button
                                 type="button"
-                                className={`button ${home.btnSecondary}`}
+                                className={`btnSecondary`}
                                 onClick={onSubmitQuestion}
                             >
                                 {HOMEPAGE_COPY.buttons.submitQuestion}

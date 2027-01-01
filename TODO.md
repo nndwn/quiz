@@ -9,4 +9,7 @@
 - [ ] ⏫ buat halaman 404 untuk vercel #development ➕ 2026-12-31 02:04 🆔 d8G7Z3
 - [x] ⏫ 🆔 YoH8o4 harus ketika tombol di tekan mulai muncul circle lalu masuk ke halaman loading #development 🛫 2026-12-31 06:53 ✅ 2026-12-31 08:24 ➕ 2026-12-31 03:48 🆔 dLkxmi
 - [x] 🔼 perbaikain #issue layout penambahan margin selain itu untuk header tidak di tampilin di exam dan loading #development 🛫 2027-01-01 01:58 ✅ 2027-01-01 02:11 ➕ 2027-01-01 01:57 🆔 pJr3Uj
-- [ ] ⏫ ada #issue pada component loading masih tampak line white mungkin ketebalan stroke di tebal kan lagi khusus warna hitam 🆔 uUPSlP ➕ 2027-01-01 01:58 🆔 yxUUd8
+- [/] ⏫ ada #issue pada component loading masih tampak line white mungkin ketebalan stroke di tebal kan lagi khusus warna hitam 🆔 uUPSlP #development 🛫 2027-01-01 12:22 ➕ 2027-01-01 01:58 🆔 yxUUd8
+- [x] ⏫ buat halaman site error #development 🛫 2027-01-01 12:22 ✅ 2027-01-01 18:09 ➕ 2027-01-01 12:02 🆔 LV6vYw
+- [x] ⏫ buat halaman 404 #development 🛫 2027-01-01 18:09 ✅ 2027-01-01 18:09 ➕ 2027-01-01 12:02 🆔 M65zQZ
+- [/] ⏫ #issue pada siteHeader perlu di tambahkan animasi rise down agar tampak animasi di awal 🛫 2027-01-01 12:22 ➕ 2027-01-01 12:04 🆔 A6StDA

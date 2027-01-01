@@ -26,14 +26,12 @@
     stroke-dasharray: 100;
 }
 
-/* Fase 1: gambar S dari atas (warna terang) */
 .spinner {
     stroke: var(--page-background);
     stroke-dashoffset: 100;
     animation: skdDraw 2.2s ease-in-out infinite;
 }
 
-/* Fase 2: timpa dari atas ke bawah dengan warna gelap, lalu reset */
 .wipe {
     stroke: var(--text-primary);
     stroke-dashoffset: 100;

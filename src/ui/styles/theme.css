@@ -1,5 +1,6 @@
 :root {
   --font-display: "Fredoka", "Trebuchet MS", sans-serif;
+  --font-rich : "Lora",Georgia, serif;
   --page-background: #f6f7f5;
   --surface-background: #ffffff;
   --surface-muted: #f0f1ef;
@@ -52,7 +53,7 @@
   color-scheme: dark;
 }
 
-.button {
+.button , .btnSecondary , .btnPrimary{
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
@@ -65,4 +66,17 @@
   font-size: .875rem;
   font-weight: 600;
   transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.btnSecondary {
+  border-color: var(--color-border);
+  color: var(--text-primary);
+  background: var(--surface-background);
+}
+
+.btnPrimary {
+  border-color: var(--text-primary);
+  color: var(--page-background);
+  background: var(--text-primary);
+  box-shadow: none;
 }
