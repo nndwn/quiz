@@ -167,7 +167,7 @@ export default function SiteHomepage({
 
     return (
 
-            <div className={home.container}>
+            <main className={home.container}>
                 <section className={home.startSection}>
                     <div className={home.wrapper}>
                         <div className={`${home.fontSizeHeadline} ${home.headline}`}>
@@ -258,7 +258,7 @@ export default function SiteHomepage({
                         <span className={home.siteFooter}>© {new Date().getFullYear()} {nameSite}</span>
                     </div>
                 </section>
-            </div>
+            </main>
 
     );
 }

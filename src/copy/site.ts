@@ -13,7 +13,7 @@ export const Site = {
         { label: "Privasi", href: "/privacy" },
     ] as NavItem[],
     theme : {
-        light : "Mode Terang",
-        dark : "Mode Gelap",
+        light : "Tema terang aktif. Beralih ke mode gelap",
+        dark : "Tema gelap aktif. Beralih ke mode terang",
     }
 } as const

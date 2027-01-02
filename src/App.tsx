@@ -30,7 +30,7 @@ const EXAM_CONFIG = {
 export default function App() {
     const { activeTheme, cycleTheme } = useTheme();
     const [screen, setScreen] = useState<ScreenState>("exam");
-    const [errorCode, setErrorCode] = useState<ErrorCode>("manifest_corrupt");
+    const errorCode: ErrorCode = "manifest_corrupt";
     const themeActionLabel =
         activeTheme === "dark"
             ? Site.theme.dark
@@ -49,7 +49,7 @@ export default function App() {
     }
 
     return (
-        <main className="layout appShell" data-screen={screen}>
+        <div className="layout appShell" data-screen={screen}>
             {screen !== "exam" && (
                 <SiteHeader
                     labelTheme={themeActionLabel}
@@ -85,6 +85,6 @@ export default function App() {
                     onStartExam={handleStartExam}
                 />
             )}
-        </main>
+        </div>
     );
 }

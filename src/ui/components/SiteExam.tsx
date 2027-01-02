@@ -3,6 +3,7 @@ import * as React from "react";
 import { useState } from "react";
 import { EXAM_COPY } from "../../copy/exam.ts";
 import style from "./siteExam.module.css";
+import ExamQuestion, { type ExamQuestionProps } from "./ExamQuestion.tsx";
 
 export interface SiteExamProps {
     labelTheme: string;
@@ -11,6 +12,16 @@ export interface SiteExamProps {
     onCycleTheme: (event: React.MouseEvent<HTMLButtonElement>) => void;
     onExitExam?: () => void;
 }
+
+const sampleQuestion = {
+    nomorSoal: 1,
+    soal: "Manakah pendekatan yang paling tepat untuk menjaga aplikasi tetap mudah dikembangkan saat jumlah fitur terus bertambah?",
+    pilihanA: "Memecah aplikasi menjadi komponen kecil dengan tanggung jawab yang jelas dan mudah diuji secara terpisah.",
+    pilihanB: "Menempatkan seluruh tampilan, validasi, dan pemrosesan data di dalam satu komponen utama agar semuanya terkumpul.",
+    pilihanC: "Menggandakan kode dari fitur yang sudah ada setiap kali membuat halaman baru supaya implementasi lebih cepat.",
+    pilihanD: "Menghapus struktur komponen dan menggunakan satu berkas besar agar perpindahan antarbagian tidak diperlukan.",
+    pilihanE: "Menambahkan abstraksi untuk setiap baris kode tanpa mempertimbangkan kebutuhan fitur maupun pemeliharaan.",
+} satisfies ExamQuestionProps;
 
 const DEFAULT_MOBILE_QUERY = "(max-width: 820px)";
 
@@ -72,6 +83,7 @@ export default function SiteExam({
                     <button
                         type="button"
                         className={`btnSecondary ${style.btn} ${style.btnTheme}`}
+                        aria-label={labelTheme}
                         onClick={onCycleTheme}
                     >
                         <span
@@ -93,7 +105,9 @@ export default function SiteExam({
                 )}
             </header>
 
-            <div className={style.main}>tess</div>
+            <main className={style.main}>
+                <ExamQuestion {...sampleQuestion} />
+            </main>
         </div>
     );
 }

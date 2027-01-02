@@ -74,6 +74,7 @@
     border-color: var(--line-color, rgb(0 0 0 / 0.14));
 }
 
+
 .icon {
     --icon-size: 1.35rem;
     flex: 0 0 auto;
@@ -103,6 +104,12 @@
     mask-image: url("../../assets/ic_sun.svg");
 }
 
+:global(:root[data-theme="dark"]) .iconTheme {
+    -webkit-mask-image: url("../../assets/ic_moon.svg");
+    mask-image: url("../../assets/ic_moon.svg");
+}
+
+
 .main {
     grid-area: main;
     min-width: 0;
@@ -131,6 +138,10 @@
 
     .btnTheme {
         display: none;
+    }
+
+    .main {
+        padding: 1rem 0.75rem;
     }
 
     .sidebar {
